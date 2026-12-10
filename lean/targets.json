@@ -24,6 +24,30 @@
           "value": "该公式精确计数了由三角形沿公共边叠合而成的书图中满足唯一并集条件的环系。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 3 there is one triangular page, corank one, one system and a zero exponent. Orders below three and the empty-subfamily test lie outside the obligations expressed by the two guards.",
+        "correspondence": {
+          "conclusion": "The cardinality of all qualifying unordered families on the book is exactly the natural number (n - 1) ^ (n - 3), with each family counted once.",
+          "correspondence": "The spine and indexed tips give the prescribed graph, Finset represents each subset and family on the finite ground set, and the required circuit inside each unique union expresses dependence.",
+          "definitions": "Section 2.1 and Definitions 3.1 and 3.3 identify the graphic matroid circuits, matroid cycles, corank and dependent unique unions. Target.lean expresses these using walks and finite edge sets.",
+          "hypotheses": "The construction has at least one triangular page. The natural-number order n with 3 ≤ n models precisely the integers at least three and fixes a finite connected simple graph.",
+          "reviewer": "site-review-Y_jXV0dkfeEb9LvQpYF6bJ6kD8RKatYqSAGsGXyIiYM",
+          "scope": "The frozen proposition covers the first assertion of Conjecture 6.5, the exact book count. The next assertion in the same paragraph asks about maximality among all simple graphs of the same order.",
+          "source_statement": "At arXiv:2509.11460v1, §6.1, p. 22, the enumeration assertion of Conjecture 6.5 gives the exact number of cycle systems of the n-vertex book made from n minus two triangles sharing one edge."
+        },
+        "dependencies": "The frozen target imports Mathlib only. Its objects use SimpleGraph, Walk.IsCycle, Finset and Nat.card. The separate citation to book_count_exact supplies the known proof of the count.",
+        "domains": "The order is a natural number at least three. Vertices are two spine endpoints and Fin (n - 2) tips, edges are unordered vertex pairs realized by graph circuits, and a system is a finite set of finite edge sets.",
+        "evidence": {
+          "audit_sha256": "d7a912f1a106ba2d578cf03aa85bc2cd23c38f012797e40b935ea88345a38f66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d71405d47b19980b4ebf4838aba26dc26f2c664db3f6de51bb3f9d2f527d9ad"
+        },
+        "nonvacuity": "Every permitted order defines a book. It is the cone over a star, so the circuit system from §3.1, example (3), ensures that the counted subtype is inhabited.",
+        "preparer": "site-publication-b06bfe428bed400305d8dae0916957e32b983424",
+        "reviewer": "site-review-Y_jXV0dkfeEb9LvQpYF6bJ6kD8RKatYqSAGsGXyIiYM",
+        "source_sha256": "241ead812e3a7f83dab202ed7c096c4997bf0d6ea0ca61b6591281fa2e076b29",
+        "target_digest": "ac0aea2d1006597a091eda482fd396f95c01bba602375bd1c7d0bc9dc501f0d7"
+      },
       "source": {
         "authors": [
           "Scott Corry",
@@ -38,7 +62,7 @@
         "revision": "b06bfe428bed400305d8dae0916957e32b983424",
         "sha256": "241ead812e3a7f83dab202ed7c096c4997bf0d6ea0ca61b6591281fa2e076b29"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac0aea2d1006597a091eda482fd396f95c01bba602375bd1c7d0bc9dc501f0d7"
     }
   }

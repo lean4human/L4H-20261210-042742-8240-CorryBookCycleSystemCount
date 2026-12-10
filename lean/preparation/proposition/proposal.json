@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$, form the book graph $G_n$ by gluing $n-2$ triangles along a single common edge, with distinct third vertices.",
+      "id": "book-order-and-pages",
+      "lean_fragment": "abbrev CorryBookCycleSystems.bookOn (n : ℕ) : SimpleGraph (Option (Option (Fin (n - 2)))) :=\n  CorryBookCycleSystems.book (n - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A circuit of the graphic matroid is the edge set of a simple graph cycle. A matroid cycle is a union of circuits.",
+      "id": "graphic-circuits-and-matroid-cycles",
+      "lean_fragment": "∃ (v : V) (p : G.Walk v v), p.IsCycle ∧ p.edges.toFinset = C\n\n/-- Each edge of a matroid cycle lies in a circuit contained in that cycle. -/\ndef CorryBookCycleSystems.IsUnionOfCircuits {V : Type} [DecidableEq V] (G : SimpleGraph V)\n    (A : Finset (Sym2 V)) : Prop :=\n  ∀ e ∈ A, ∃ C ⊆ A, CorryBookCycleSystems.Circuit G C ∧ e ∈ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The connected book graph $G_n$ has $2n-3$ edges and $n$ vertices, so its graphic matroid has corank $(2n-3)-(n-1)=n-2$. A cycle system is an unordered set $\\mathcal C$ of $n-2$ matroid cycles.",
+      "id": "book-corank-and-family-size",
+      "lean_fragment": "Nat.card G.edgeSet + Nat.card G.ConnectedComponent - Nat.card V\n\ndef CorryBookCycleSystems.IsCycleSystem {V : Type} [DecidableEq V] (G : SimpleGraph V)\n    (F : Finset (Finset (Sym2 V))) : Prop :=\n  F.card = CorryBookCycleSystems.corank G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonempty subfamily $\\mathcal S\\subseteq\\mathcal C$, the set of edges occurring in exactly one member of $\\mathcal S$ must contain a circuit.",
+      "id": "dependent-unique-unions",
+      "lean_fragment": "∀ S ⊆ F, S.Nonempty →\n      ∃ C, CorryBookCycleSystems.Circuit G C ∧ (C : Set (Sym2 V)) ⊆ CorryBookCycleSystems.UniqueUnion S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of cycle systems of the graphic matroid of $G_n$ is $(n-1)^{n-3}$.",
+      "id": "individual-systems-and-exact-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    CorryBookCycleSystems.cycleSystemCount (CorryBookCycleSystems.bookOn n) = (n - 1) ^ (n - 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b06bfe428bed400305d8dae0916957e32b983424",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact cardinality of the cycle systems of every book with at least three vertices, using finite families of edge sets and testing the unique union of each nonempty subfamily.",
+      "credit": "Scott Corry, Anton Dochtermann, Solís McClain, David Perkinson and Lixing Yi proposed the enumeration in arXiv:2509.11460v1 on 14 September 2025. TrureTuring supplied the later Lean theorem book_count_exact at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Section 6.1 moves from existence of cycle systems to counting them. A book graph gives a family whose triangular pages share a single edge, so the overlap condition enters the enumeration.",
+      "statement": "For each integer $n\\ge 3$, form the book graph $G_n$ by gluing $n-2$ triangles along a single common edge, with distinct third vertices. The number of cycle systems of the graphic matroid of $G_n$ is $(n-1)^{n-3}$.",
+      "title": "Corry et al.’s Conjecture 6.5, first clause (counting cycle systems of book graphs)"
+    },
+    "zh": {
+      "contribution": "冻结目标断言每个至少有三个顶点的书图的环系精确数目。Lean 按有限边集族计数，对每个非空子族检验其唯一并集是否包含回路。",
+      "credit": "Scott Corry、Anton Dochtermann、Solís McClain、David Perkinson 和 Lixing Yi 在 2025 年 9 月 14 日的 arXiv:2509.11460v1 提出该计数猜想。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 给出 Lean 定理 book_count_exact。",
+      "motivation": "原论文第 6.1 节从环系的存在性转向计数。书图的三角页共享一条边，因此环系的唯一并集条件直接影响计数。",
+      "statement": "对每个整数 $n\\ge 3$，把 $n-2$ 个三角形沿同一条边粘合，且各三角形的第三个顶点互不相同，得到书图 $G_n$。则 $G_n$ 的图拟阵恰有 $(n-1)^{n-3}$ 个环系。",
+      "title": "Corry 等人的猜想 6.5 第一项（书图的环系计数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042742-8240-CorryBookCycleSystemCount",
+  "review_scope": {
+    "boundary_cases": "At n = 3 there is one triangular page, corank one, one system and a zero exponent. Orders below three and the empty-subfamily test lie outside the obligations expressed by the two guards.",
+    "correspondence": {
+      "conclusion": "The cardinality of all qualifying unordered families on the book is exactly the natural number (n - 1) ^ (n - 3), with each family counted once.",
+      "correspondence": "The spine and indexed tips give the prescribed graph, Finset represents each subset and family on the finite ground set, and the required circuit inside each unique union expresses dependence.",
+      "definitions": "Section 2.1 and Definitions 3.1 and 3.3 identify the graphic matroid circuits, matroid cycles, corank and dependent unique unions. Target.lean expresses these using walks and finite edge sets.",
+      "hypotheses": "The construction has at least one triangular page. The natural-number order n with 3 ≤ n models precisely the integers at least three and fixes a finite connected simple graph.",
+      "reviewer": "site-review-Y_jXV0dkfeEb9LvQpYF6bJ6kD8RKatYqSAGsGXyIiYM",
+      "scope": "The frozen proposition covers the first assertion of Conjecture 6.5, the exact book count. The next assertion in the same paragraph asks about maximality among all simple graphs of the same order.",
+      "source_statement": "At arXiv:2509.11460v1, §6.1, p. 22, the enumeration assertion of Conjecture 6.5 gives the exact number of cycle systems of the n-vertex book made from n minus two triangles sharing one edge."
+    },
+    "dependencies": "The frozen target imports Mathlib only. Its objects use SimpleGraph, Walk.IsCycle, Finset and Nat.card. The separate citation to book_count_exact supplies the known proof of the count.",
+    "domains": "The order is a natural number at least three. Vertices are two spine endpoints and Fin (n - 2) tips, edges are unordered vertex pairs realized by graph circuits, and a system is a finite set of finite edge sets.",
+    "nonvacuity": "Every permitted order defines a book. It is the cone over a star, so the circuit system from §3.1, example (3), ensures that the counted subtype is inhabited.",
+    "preparer": "site-publication-b06bfe428bed400305d8dae0916957e32b983424",
+    "reviewer": "site-review-Y_jXV0dkfeEb9LvQpYF6bJ6kD8RKatYqSAGsGXyIiYM",
+    "source_sha256": "241ead812e3a7f83dab202ed7c096c4997bf0d6ea0ca61b6591281fa2e076b29",
+    "target_digest": "ac0aea2d1006597a091eda482fd396f95c01bba602375bd1c7d0bc9dc501f0d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott Corry",
+      "Anton Dochtermann",
+      "Solís McClain",
+      "David Perkinson",
+      "Lixing Yi"
+    ],
+    "locator": "§6.1, Conjecture 6.5, first clause (exact enumeration), p. 22 in the text and PDF. See §2.1, pp. 5–6, and §3, Definitions 3.1 and 3.3, pp. 7–8, for the graphic matroid and cycle systems.",
+    "path": "README.md",
+    "prior_credit": "Corry, Dochtermann, McClain, Perkinson, and Yi proposed the enumeration in §6.1 of arXiv:2509.11460v1. TrureTuring’s book_count_exact at commit 60e05b8f00446405fcf3d4251896a4c004852ef7 proves the formula for every order at least three.",
+    "revision": "b06bfe428bed400305d8dae0916957e32b983424",
+    "sha256": "241ead812e3a7f83dab202ed7c096c4997bf0d6ea0ca61b6591281fa2e076b29"
+  },
+  "source_digest": "241ead812e3a7f83dab202ed7c096c4997bf0d6ea0ca61b6591281fa2e076b29",
+  "sources": {
+    "README.md": {
+      "sha256": "241ead812e3a7f83dab202ed7c096c4997bf0d6ea0ca61b6591281fa2e076b29"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A circuit is the edge set of a simple closed cycle in the graph. -/\ndef CorryBookCycleSystems.Circuit {V : Type} [DecidableEq V] (G : SimpleGraph V)\n    (C : Finset (Sym2 V)) : Prop :=\n  ∃ (v : V) (p : G.Walk v v), p.IsCycle ∧ p.edges.toFinset = C\n\n/-- Each edge of a matroid cycle lies in a circuit contained in that cycle. -/\ndef CorryBookCycleSystems.IsUnionOfCircuits {V : Type} [DecidableEq V] (G : SimpleGraph V)\n    (A : Finset (Sym2 V)) : Prop :=\n  ∀ e ∈ A, ∃ C ⊆ A, CorryBookCycleSystems.Circuit G C ∧ e ∈ C\n\n/-- The edges that occur in exactly one member of the family. -/\ndef CorryBookCycleSystems.UniqueUnion {E : Type} (F : Finset (Finset E)) : Set E :=\n  {e | ∃! A, A ∈ F ∧ e ∈ A}\n\nnoncomputable def CorryBookCycleSystems.corank {V : Type} (G : SimpleGraph V) : ℕ :=\n  Nat.card G.edgeSet + Nat.card G.ConnectedComponent - Nat.card V\n\ndef CorryBookCycleSystems.IsCycleSystem {V : Type} [DecidableEq V] (G : SimpleGraph V)\n    (F : Finset (Finset (Sym2 V))) : Prop :=\n  F.card = CorryBookCycleSystems.corank G ∧\n    (∀ A ∈ F, CorryBookCycleSystems.IsUnionOfCircuits G A) ∧\n    ∀ S ⊆ F, S.Nonempty →\n      ∃ C, CorryBookCycleSystems.Circuit G C ∧ (C : Set (Sym2 V)) ⊆ CorryBookCycleSystems.UniqueUnion S\n\nabbrev CorryBookCycleSystems.CycleSystems {V : Type} [DecidableEq V] (G : SimpleGraph V) :=\n  {F : Finset (Finset (Sym2 V)) // CorryBookCycleSystems.IsCycleSystem G F}\n\nnoncomputable def CorryBookCycleSystems.cycleSystemCount {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) : ℕ :=\n  Nat.card (CorryBookCycleSystems.CycleSystems G)\n\n/-- The book with m triangular pages. The common edge joins none and some none. -/\ndef CorryBookCycleSystems.book (m : ℕ) : SimpleGraph (Option (Option (Fin m))) where\n  Adj x y :=\n    match x, y with\n    | none, none => False\n    | none, some _ | some _, none => True\n    | some i, some j => (i = none ↔ j ≠ none)\n  symm.symm := by\n    rintro (_ | i) (_ | j) h <;> try trivial\n    change (i = none ↔ j ≠ none) at h\n    change (j = none ↔ i ≠ none)\n    tauto\n  loopless.irrefl := by\n    rintro (_ | i) h\n    · exact h\n    · change (i = none ↔ i ≠ none) at h\n      tauto\n\nabbrev CorryBookCycleSystems.bookOn (n : ℕ) : SimpleGraph (Option (Option (Fin (n - 2)))) :=\n  CorryBookCycleSystems.book (n - 2)\n\n/-- The exact count in Corry et al., Conjecture 6.5, first clause. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    CorryBookCycleSystems.cycleSystemCount (CorryBookCycleSystems.bookOn n) = (n - 1) ^ (n - 3)\n",
+    "state": "preparing",
+    "target_digest": "ac0aea2d1006597a091eda482fd396f95c01bba602375bd1c7d0bc9dc501f0d7"
+  },
+  "target_id": "proposition"
+}

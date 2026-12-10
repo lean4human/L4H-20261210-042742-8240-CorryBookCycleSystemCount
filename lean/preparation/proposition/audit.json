@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 3 the only page is a triangle. The guard excludes orders below three before natural subtraction can change the interpretation of a page count.",
+      "clause": "book-order-and-pages",
+      "conclusion": "The graph has n vertices and realizes the connected graph obtained by gluing n minus two triangles along the single common edge.",
+      "definitions": "The vertices none and some none are the spine endpoints, and some (some i) for i in Fin (n - 2) supplies a distinct tip per page. The three adjacency cases give the spine, both spokes per tip, and no edges between tips.",
+      "dependencies": "The graph encoding uses Mathlib SimpleGraph on nested Option and Fin types. The book definition supplies symmetry and irreflexivity.",
+      "hypotheses": "At least one triangular page is implicit in the paper’s construction along a common edge. The bound 3 ≤ n spells out the admissible orders.",
+      "nonvacuity": "For each admissible order the two spine vertices and the distinct finite tip vertices explicitly realize the graph.",
+      "quantifiers": "The target ranges over every natural n at least three. The integer orders in the manuscript have exactly those natural representatives.",
+      "scope_and_credit": "The graph construction comes from the common opening of Corry, Dochtermann, McClain, Perkinson and Yi’s Conjecture 6.5 in arXiv v1, p. 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty edge set satisfies the union predicate as an empty union. It cannot occur in a cycle system because its singleton subfamily would have independent unique union.",
+      "clause": "graphic-circuits-and-matroid-cycles",
+      "conclusion": "Circuit and IsUnionOfCircuits recover respectively the graphic matroid circuit predicate and the matroid cycle predicate on finite edge sets.",
+      "definitions": "The paper’s graphic circuits are the minimal nonforests, which for a simple graph are exactly the edge sets of simple cycles. The per-edge coverage rule characterizes a union of circuits in both directions.",
+      "dependencies": "The definitions use Mathlib Walk.IsCycle, the finite set of walk edges and finite-set inclusion. The equivalence with matroid definitions uses the forest independence described in §2.1.",
+      "hypotheses": "The book graph is finite and simple. Every edge of a circuit witness belongs to the graph because the witness is a graph walk.",
+      "nonvacuity": "At every admissible order a page provides a simple closed walk of length three and its edge set supplies a circuit and a matroid cycle.",
+      "quantifiers": "A circuit has an existential witness consisting of a vertex and a simple closed walk. For a cycle, every edge in its set has a circuit witness contained in the same set.",
+      "scope_and_credit": "The notions of circuit and cycle agree with §2.1, pp. 5–6, and apply to the graphic matroid of the book specified in Conjecture 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the book has three edges and rank two. Its corank is one, so a valid family has one member.",
+      "clause": "book-corank-and-family-size",
+      "conclusion": "The size condition imposes exactly n minus two distinct finite edge sets, with each of those sets a union of graphic circuits.",
+      "definitions": "For a connected book, rank is n minus one and there are one spine edge and two edges per page. The Lean corank adds one component before subtracting n vertices, giving n minus two.",
+      "dependencies": "Mathlib cardinalities count the graph edge set, connected components and vertices. Section 2.1 identifies graphic rank and Definition 3.3 requires family size equal to corank.",
+      "hypotheses": "Distinct tips give disjoint pairs of spokes and the graph has one connected component. The number of edges and rank make the natural subtraction coincide with ordinary subtraction.",
+      "nonvacuity": "The book is the cone over the star obtained by removing one spine endpoint. The cone construction in §3.1, example (3), supplies a family of the required size satisfying the cycle-system condition.",
+      "quantifiers": "For every admissible order and every candidate unordered family, its cardinality must equal the graph corank and each member must be a matroid cycle.",
+      "scope_and_credit": "The family-size requirement comes from Definition 3.3(1), p. 8. The displayed corank is its specialization to the book in Conjecture 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subfamily carries no dependence obligation. For a singleton the unique union equals its sole member and must contain some circuit.",
+      "clause": "dependent-unique-unions",
+      "conclusion": "Each required unique union contains the entire edge set of a graphic circuit, which is equivalent to dependence by §2.1.",
+      "definitions": "UniqueUnion uses unique existence of a member containing the edge. This is Definition 3.1 and gives the exactly-once edge set whose dependence is tested in Definition 3.3.",
+      "dependencies": "The condition uses Finset.Nonempty, the UniqueUnion predicate and circuit edge-set inclusion. The proof obligation represents Definitions 3.1 and 3.3 directly.",
+      "hypotheses": "The subfamily is a finite subset of the candidate family and must be nonempty. Every member is a matroid cycle by the separate condition in IsCycleSystem.",
+      "nonvacuity": "A valid book family has positive size because n is at least three. Its singleton and whole-family tests therefore represent actual constraints.",
+      "quantifiers": "The condition covers every nonempty subfamily of the candidate family, including singletons and the whole family. The circuit witness may vary with the subfamily.",
+      "scope_and_credit": "Definition 3.1, p. 7, supplies the overlap rule, and Definition 3.3(2), p. 8, requires dependence for all nonempty subfamilies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the right side is 2 to the zeroth power, which is one. The graph is a triangle and the single family containing its circuit accounts for this value.",
+      "clause": "individual-systems-and-exact-count",
+      "conclusion": "The required natural-number count is exactly (n - 1) raised to (n - 3), with that whole expression on the right of an equality.",
+      "definitions": "The subtype CycleSystems consists of the finite families satisfying IsCycleSystem. Nat.card counts the underlying families with no quotient by automorphisms, consistent with the fixed-graph count on p. 22.",
+      "dependencies": "The statement depends on Mathlib and the frozen graph and cycle-system definitions. The fixed TrureTuring theorem is a later proof reference outside the target’s imports.",
+      "hypotheses": "The only order restriction is n at least three. The finite vertex type gives finitely many unordered pairs, hence finitely many edge sets and families to count.",
+      "nonvacuity": "The equality tests a finite, nonempty collection at every admissible order. The book’s cone circuit system witnesses nonemptiness without assuming the count formula.",
+      "quantifiers": "Lean asserts the equality for every natural number n satisfying 3 ≤ n, and the cardinality counts all valid families on the fixed graph for that n.",
+      "scope_and_credit": "This is the enumeration assertion in Conjecture 6.5 of the five paper authors. The same paragraph separately proposes maximality among all simple graphs of order n. TrureTuring’s book_count_exact proves the enumeration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d71405d47b19980b4ebf4838aba26dc26f2c664db3f6de51bb3f9d2f527d9ad",
+  "repository": "lean4human/L4H-20261210-042742-8240-CorryBookCycleSystemCount",
+  "reviewer_operation": "site-review-Y_jXV0dkfeEb9LvQpYF6bJ6kD8RKatYqSAGsGXyIiYM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript records both sentences needed for the enumeration in Conjecture 6.5 on p. 22, namely the graph construction and exact equality. The five anchors account for the graph and its full order domain, the circuit and cycle predicates, the corank-sized family, the dependent unique unions of all nonempty subfamilies, and the cardinality and exponent. The definition checks use §2.1 and Definitions 3.1 and 3.3. The following extremal assertion compares other graphs and is a separate subquestion within the same conjecture.",
+  "source_digest": "241ead812e3a7f83dab202ed7c096c4997bf0d6ea0ca61b6591281fa2e076b29",
+  "target_id": "proposition"
+}
